@@ -9,6 +9,9 @@ const nextConfig: NextConfig = {
     return [
       { source: "/sniff", destination: "https://getsniff.app", permanent: true },
       { source: "/sniff/:path*", destination: "https://getsniff.app", permanent: true },
+      // Forn moved to its own site (getforn.app, 21 Nov 2026); the old copy here was removed
+      { source: "/forn", destination: "https://getforn.app", permanent: true },
+      { source: "/forn/:path*", destination: "https://getforn.app", permanent: true },
     ];
   },
   async rewrites() {
@@ -22,24 +25,10 @@ const nextConfig: NextConfig = {
         source: "/woden",
         destination: "/woden/index.html",
       },
-      {
-        // Forn concept page (static, noindex): the app's 3D rings with one big line at a time
-        source: "/forn",
-        destination: "/forn/index.html",
-      },
     ];
   },
   async headers() {
     return [
-      {
-        // Forn concept page: keep it out of search results
-        source: "/forn/:path*",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
-      },
-      {
-        source: "/forn",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
-      },
       {
         source: "/(.*)",
         headers: [
