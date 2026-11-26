@@ -21,13 +21,26 @@ const COLLECTION_URL = "https://www.amazon.co.uk/dp/B0HL6F3D81";
 const COLLECTION_COVER =
   "https://a.storyblok.com/f/293499980291459/1600x2560/775d77d848/if-i-told-you-this-was-the-future-kindle-cover.jpg";
 
-export const metadata: Metadata = pageMetadata({
+const base = pageMetadata({
   title: `${TITLE} | Ganda`,
   description:
     "A short story by Tony Goff-Yu about a business owner who replaces his staff with AI.",
   path: "/writing/just-make-me-some-money",
   noindex: true,
 });
+
+// Its own share image (title and the cover's bone), so the LinkedIn card
+// shows the story rather than the site's default image.
+const SHARE = "/share/just-make-me-some-money.png";
+
+export const metadata: Metadata = {
+  ...base,
+  openGraph: {
+    ...base.openGraph,
+    images: [{ url: SHARE, width: 1200, height: 630, alt: TITLE }],
+  },
+  twitter: { ...base.twitter, images: [SHARE] },
+};
 
 const labelStyle: React.CSSProperties = {
   fontSize: "var(--type-display)",
