@@ -255,7 +255,6 @@ export default async function WritingPage() {
                   >
                     tony@gandalondon.com
                   </a>
-                  .
                 </p>
               )}
             </div>

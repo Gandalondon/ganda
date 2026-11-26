@@ -146,7 +146,8 @@ export default function JustMakeMeSomeMoneyPage() {
                 Read about the stories
               </Link>
               <p style={{ ...bodyTextStyle, marginTop: "calc(16 * var(--u))" }}>
-                If you enjoyed it, or didn&apos;t, I would like to hear why:{" "}
+                If you enjoyed reading my stories or have anything to share,
+                contact me at{" "}
                 <a href="mailto:tony@gandalondon.com" style={linkStyle}>
                   tony@gandalondon.com
                 </a>
