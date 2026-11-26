@@ -7,7 +7,7 @@ import { useLayoutEffect } from "react";
 
 export default function Nav() {
   const pathname = usePathname();
-  const isWriting = pathname === "/writing";
+  const isWriting = pathname === "/writing" || pathname.startsWith("/writing/");
   // Carwow case study: hide the global Book-a-call link on this page
   // only (About stays).
   const isCarwow = pathname === "/work/carwow";
