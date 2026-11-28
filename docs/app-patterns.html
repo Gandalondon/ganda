@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App patterns: Sniff, Relay, Hlid, Forn, Intel</title>
+<style>
+:root{--ink:#1A1A1A;--bg:#FFFFFF;--panel:#F3F3F1;--line:#DADAD6}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/24px system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:48px 24px 96px}
+h1{font:700 40px/44px system-ui,sans-serif;margin:0 0 16px;text-wrap:balance}
+h2{font:700 24px/32px system-ui,sans-serif;margin:56px 0 8px;text-wrap:balance}
+p,li{text-wrap:pretty;max-width:760px}
+.lead{font-size:18px;line-height:28px}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px;line-height:20px}
+th,td{border-top:1px solid var(--line);padding:12px 12px 12px 0;text-align:left;vertical-align:top}
+thead th{border-top:0;font-weight:700}
+tbody th{font-weight:600;width:150px}
+code{font:13px/1 ui-monospace,monospace;background:var(--panel);padding:2px 4px}
+.note{font-size:14px;line-height:20px}
+</style></head><body><main>
+<h1>App patterns</h1>
+<p class="lead">How Tony's public Android apps actually work today, taken from each app's code on 28 November 2026. This page documents; it doesn't redesign. Where apps differ, the difference is listed and left as it is unless Tony decides otherwise. Update it from the code whenever an app changes a pattern.</p>
+<p class="note">Sources: <code>Gandalondon/sniff</code> (app.html), <code>Gandalondon/relay</code> (www/index.html), <code>Gandalondon/hlid</code> (app/src/main/assets/index.html), <code>Gandalondon/forn</code> (Ui.kt and assets/web/index.html), <code>Gandalondon/intel</code> (MainActivity.kt). Not in this page: Hugin and Rinse (personal, not on Play).</p>
+
+<h2>Shared rules (every app)</h2>
+<ul>
+<li>Version naming: version set by hand (1.0 at launch, 1.0.1 for fixes, 1.1 for features), build = GitHub run number. Shown as Version 1.0 (N) in the app; Play release name 1.0 (N).</li>
+<li>Give feedback (email with the version in the subject) and Privacy policy (the app's privacy page, opens in the browser) sit together on the app's info page.</li>
+<li>Off black, never #000000. UK English, no em dashes, no widows.</li>
+<li>Back arrow logic follows Sniff and Relay.</li>
+<li>"Not checked yet" cells: fill them in from the code next time that app is open; never from memory.</li>
+<li>Target Android 16 (API 36) for anything going to Play. Before any Play upload or review: the play-release-check skill.</li>
+</ul>
+
+<h2>Side by side</h2>
+<table>
+<thead><tr><th></th><th>Sniff</th><th>Relay</th><th>Hlid</th><th>Forn</th><th>Intel</th></tr></thead>
+<tbody>
+<tr><th>Built with</th><td>Capacitor (web app in an Android shell)</td><td>Capacitor</td><td>Native shell, screens in a web view</td><td>Compose plus a web view (3D view, How it works)</td><td>Compose, fully native</td></tr>
+<tr><th>Play id</th><td>app.getsniff</td><td>app.getarcrelay</td><td>app.gethlid</td><td>app.getforn</td><td>ganda.intel</td></tr>
+<tr><th>Play status (28 Nov)</th><td>Live</td><td>Open testing</td><td>Internal testing</td><td>Draft</td><td>1.0 (17) ready to send for review</td></tr>
+<tr><th>Theme</th><td>Light, warm (ink #2A2B26)</td><td>Dark navy, Bone text, Amber accent</td><td>Light, off black #1A1A1A on white</td><td>Light, off black #1A1A1A on white</td><td>Dark, Ground #1C1C1C, White #F2EFEA, Orange #FF6C10</td></tr>
+<tr><th>Fonts</th><td>Figtree</td><td>Inter Tight</td><td>Zalando Sans Expanded (headings, buttons), DM Sans 300 (body)</td><td>Instrument Sans</td><td>Saira</td></tr>
+<tr><th>Main button</th><td>Not checked yet</td><td>Not checked yet</td><td>Off black pill, 56 px, 18 px label</td><td>Pill, 64 px, filled or outline, 17 px SemiBold</td><td>Square Orange block, 56 px, Medium 20</td></tr>
+<tr><th>Info page foot buttons</th><td>Outline pills, 56 px, 17 px SemiBold (Give feedback, Privacy policy)</td><td>Filled cards with an Amber arrow, 18 px Medium</td><td>Outline pills, 56 px, 18 px</td><td>Outline pills, 64 px, 17 px SemiBold</td><td>Square outline, 56 px, 1 px White, Medium 20</td></tr>
+<tr><th>Version line</th><td>End of the About paragraph, 17 px</td><td>Own line, 16 px</td><td>Own line under How it works, 16 px</td><td>End of the About text, 17 px</td><td>Own line above the buttons, Regular 16, the smallest text</td></tr>
+<tr><th>Back arrow</th><td>Ink #2A2B26, 26 px</td><td>Amber, 28 px</td><td>Ink, 24 px</td><td>Ink (colour of the page)</td><td>Orange, 24 px</td></tr>
+<tr><th>Info icon</th><td>Not checked yet</td><td>Not checked yet</td><td>Notes page, ink (per Intel's notes)</td><td>Notes page, ink (per Intel's notes)</td><td>Notes page, solid Orange, square corners</td></tr>
+<tr><th>Code shrinking (R8)</th><td>Off (Play recommends it; on the batch list)</td><td>Off</td><td>Off</td><td>Off</td><td>On from build 14 (6.5 MB to 2.1 MB)</td></tr>
+<tr><th>Feedback goes to</th><td>feedback@getsniff.app</td><td>Not checked yet</td><td>feedback@gethlid.app</td><td>hello@getforn.app</td><td>tony@gandalondon.com</td></tr>
+</tbody></table>
+
+<h2>Known differences, left as they are</h2>
+<ul>
+<li>Foot buttons: pill in Sniff, Hlid and Forn; cards with arrows in Relay; square in Intel (square corners everywhere in Intel).</li>
+<li>Foot button height: 56 in Sniff, Hlid and Intel; 64 in Forn.</li>
+<li>Icon colour: ink in the light apps; the accent (Amber, Orange) in the dark ones, where ink would be the text colour.</li>
+<li>Version line: part of the About text in Sniff and Forn; its own line in Relay, Hlid and Intel.</li>
+<li>Shrinking: only Intel has it on. Worth turning on in the others at their next release (Sniff needs keep rules for its billing plugin first).</li>
+</ul>
+<p class="note">Built 28 November 2026 from the code above. Not served on the site: it lives in <code>docs/</code>, outside <code>public/</code>.</p>
+</main></body></html>
