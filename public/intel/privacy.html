@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Intel</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1C1C1C">
+<style>
+/* Intel privacy page (28 Nov 2026): Forn's privacy layout (one centred 752px column, big title, small headings, footer bar), Intel's colours and type.
+   Top left is the mark only: the app icon's orange ring with its cuts. Three styles: h1, h2, body. Saira Regular and Medium only, as in the app. */
+@font-face { font-family: "Saira"; src: url("/intel/saira_regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Saira"; src: url("/intel/saira_medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+:root { --ground: #1C1C1C; --ink: #F2EFEA; --orange: #FF6C10; --font: "Saira", system-ui, sans-serif; --pad: 24px; --h1: clamp(64px, 11vw, 128px); }
+@media (min-width: 900px) { :root { --pad: 32px; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--font); letter-spacing: -0.01em; min-height: 100svh; display: flex; flex-direction: column; }
+main { flex: 1 0 auto; }
+.hdr { padding: var(--pad); height: calc(var(--pad) * 2 + 32px); }
+.mark { display: block; width: 32px; height: 32px; }
+.mark svg { display: block; width: 100%; height: 100%; }
+.col { max-width: calc(752px + 2 * var(--pad)); margin: 0 auto; padding: 0 var(--pad); }
+h1 { margin: 80px 0 0; font-size: var(--h1); line-height: 0.92; font-weight: 500; letter-spacing: 0; text-wrap: balance; }
+section { margin-top: 56px; }
+section:first-of-type { margin-top: 72px; }
+h2 { margin: 0; font-size: clamp(28px, 2.6vw, 40px); line-height: 1.1; font-weight: 500; letter-spacing: 0; text-wrap: balance; }
+p { margin: 0; font-size: 20px; line-height: 32px; text-wrap: pretty; }
+h2 + p { margin-top: 16px; }
+p a { color: var(--ink); font-weight: 500; text-decoration: none; }
+.upd { margin-top: 72px; }
+footer { padding: 160px var(--pad) 40px; font-size: 13px; line-height: 18px; }
+footer p { font-size: inherit; line-height: inherit; }
+footer a { color: var(--ink); font-weight: 500; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+@media (max-width: 900px) { h1 { margin-top: 48px; } section { margin-top: 48px; } section:first-of-type { margin-top: 56px; } footer { padding-top: 112px; } }
+</style>
+</head>
+<body>
+<header class="hdr"><span class="mark" role="img" aria-label="Intel"><svg viewBox="16 16 68 68" aria-hidden="true"><circle cx="50" cy="50" r="26" fill="none" stroke="#FF6C10" stroke-width="16"/><rect x="45.5" y="0" width="9" height="100" fill="#1C1C1C"/><rect x="0" y="45.5" width="100" height="9" fill="#1C1C1C"/></svg></span></header>
+<main class="col">
+  <h1>Privacy</h1>
+  <section>
+    <h2>Who we are</h2>
+    <p>Intel is made by Tony Goff-Yu and run by Goff &amp; Associates Limited, which is responsible for your personal information.</p>
+  </section>
+
+  <section>
+    <h2>On your phone</h2>
+    <p>Which scout and objective you're on, and the scouts you've finished, stay on your phone. No account, no cookies, no analytics, no adverts.</p>
+  </section>
+
+  <section>
+    <h2>What Intel connects to</h2>
+    <p>Each week's objectives are downloaded from GitHub when you open Intel, and every few hours in the background so it can tell you when new intel is in. GitHub receives a normal web request from your phone, such as its IP address. Nothing about you is sent with it.</p>
+  </section>
+
+  <section>
+    <h2>Notifications</h2>
+    <p>Intel asks once if it can send notifications. They're made on your phone, and you can turn them off at any time in your phone's settings.</p>
+  </section>
+
+  <section>
+    <h2>Other services</h2>
+    <p>This site is hosted by Vercel, which keeps standard logs such as IP address and time, possibly outside the UK under standard safeguards.</p>
+  </section>
+
+  <section>
+    <h2>Deleting your data</h2>
+    <p>Uninstall Intel, or clear its storage in your phone's settings. Nothing's kept anywhere else.</p>
+  </section>
+
+  <section>
+    <h2>Feedback</h2>
+    <p>If you send us feedback, we use your message and email address only to reply.</p>
+  </section>
+
+  <section>
+    <h2>Unofficial</h2>
+    <p>Intel is free and isn't affiliated with or endorsed by Ubisoft. Tom Clancy's The Division is a trademark of Ubisoft Entertainment. Objectives are decoded from community guides and rewritten in our own words.</p>
+  </section>
+
+  <p class="upd">Last updated 28 November 2026</p>
+</main>
+<footer><p>&copy; 2026 Intel, a concept by <a href="https://gandalondon.com" target="_blank" rel="noopener">Tony Goff-Yu</a>.</p></footer>
+</body>
+</html>

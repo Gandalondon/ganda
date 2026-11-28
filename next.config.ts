@@ -21,6 +21,11 @@ const nextConfig: NextConfig = {
         destination: "/lionel/index.html",
       },
       {
+        // Intel's privacy page (static, noindex), linked from the app's info screen
+        source: "/intel/privacy",
+        destination: "/intel/privacy.html",
+      },
+      {
         // Woden concept page (static, noindex), built in ~/Woden/site
         source: "/woden",
         destination: "/woden/index.html",
